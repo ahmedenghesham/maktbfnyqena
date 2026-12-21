@@ -240,15 +240,15 @@ tr.click{cursor:pointer} tr.click:hover td{background:var(--surface2)}
  <aside class="panel detail" id="detail" aria-live="polite"></aside>
 </section>
 <section class="panel prog">
- <h3>التقدم يوم بيوم – المشروعات المتأخرة (٢٣ مشروعًا)</h3>
+ <h3>التقدم يوم بيوم – المشروعات المتأخرة (٢٢ مشروعًا)</h3>
  <div class="grid2">
   <div class="chart"><svg id="c1" viewBox="0 0 520 230"></svg><div class="cap">إجمالي القوى البشرية على المشروعات المتأخرة يوميًا (المعدات غير محسوبة).</div></div>
-  <div class="chart"><svg id="c2" viewBox="0 0 520 230"></svg><div class="cap">عدد المشروعات التي عليها عمالة يوميًا من ٢٣ مشروعًا.</div></div>
+  <div class="chart"><svg id="c2" viewBox="0 0 520 230"></svg><div class="cap">عدد المشروعات التي عليها عمالة يوميًا من ٢٢ مشروعًا.</div></div>
  </div>
  <div class="tbl"><table><thead><tr><th>المشروع</th><th>المركز</th><th>الشركة</th><th>الحالة اليوم</th><th>النسبة</th><th>القوى البشرية يوميًا</th><th>النهو المعتمد</th><th>يوم متبقٍ</th><th>المعدل المطلوب<br>٪ / يوم</th><th>المعدل الفعلي<br>٪ / يوم</th><th>التقييم</th><th>النهو المتوقع<br>بالمعدل الفعلي</th></tr></thead><tbody id="tb"></tbody></table></div>
  <h3 style="margin-top:22px" id="h2t"></h3>
  <div class="tbl"><table><thead><tr><th>المشروع</th><th>المركز</th><th>الشركة</th><th>القطاع</th><th>النسبة</th><th>المتبقي</th><th>النهو المعتمد</th><th>الموعد القديم</th><th>يوم متبقٍ</th></tr></thead><tbody id="tb2"></tbody></table></div>
- <div class="foot">هذه المشروعات ليست ضمن الـ٢٣ المتأخرة. البيانات من تمام المراكز بآخر تاريخ (عمود «المصدر» في اللوحة الجانبية عند الضغط على المشروع).</div>
+ <div class="foot">هذه المشروعات ليست ضمن الـ٢٢ المتأخرة. البيانات من تمام المراكز بآخر تاريخ (عمود «المصدر» في اللوحة الجانبية عند الضغط على المشروع).</div>
  <div class="foot"><b>المعدل المطلوب</b> = النسبة المتبقية ÷ الأيام المتبقية على موعد النهو المعتمد. <b>المعدل الفعلي</b> = الزيادة في نسبة التنفيذ منذ أول تمام مسجل (٢٠/١٠) ÷ عدد الأيام. «لا تقدم مسجل» = النسبة لم تتغير بالتمام اليومي. <b>النهو المتوقع</b> = تقدير بفرض استمرار المعدل الفعلي.</div>
  <div class="foot">لا يوجد تمام مجمع بتاريخ ٢٣/١٠. الحالة: «شغال» عليه عمالة · «إنذار زمني» عليه عمالة ويحتاج معدلًا يوميًا مرتفعًا للنهو في موعده · «متوقف» بدون عمالة.</div>
 </section>
@@ -476,7 +476,7 @@ function projHTML(p){const st=p.st?`<span class="st ${ST[p.st][0]}">${ST[p.st][1
  const xh=p.xh&&p.xh[0]!==p.x?`<dt>تطور النسبة</dt><dd>${pct(p.xh[0])} ← ${pct(p.x)}</dd>`:'';
  return `<div class="ph"><h2>${esc(a(p.p))}</h2>${waBtn(p)}</div><div class="chips"><button class="chip fl" data-f="c" data-v="${esc(p.c)}">${p.c}</button><button class="chip fl" data-f="co" data-v="${esc(p.co)}">${esc(p.co)}</button><button class="chip fl" data-f="sec" data-v="${esc(p.sec)}">${p.sec}</button>${p.st?`<button class="st ${ST[p.st][0]} fl" data-f="st" data-v="${p.st}">${ST[p.st][1]}</button>`:''}${p.design?'<button class="chip fl" data-f="st" data-v="w">أعمال مستحدثة</button>':''}${p.done?'<span class="st g">تم النهو</span>':''}</div>
  <dl><dt>نسبة التنفيذ</dt><dd><b>${pct(p.x)}</b></dd>${xh}<dt>موعد النهو الواقعي</dt><dd><b>${dm(p.d)}</b> (${left(p.d)<0?'فات منذ '+a(-left(p.d))+' يوم':left(p.d)===0?'اليوم':left(p.d)===1?'غدًا':'بعد '+a(left(p.d))+' يوم'})</dd><dt>الموعد القديم بالعرض</dt><dd>${dm(p.old)}</dd>${rateDL(p)}${p.note?`<dt>ملاحظة</dt><dd>${esc(a(p.note))}</dd>`:''}<dt>المتبقي</dt><dd class="ilw">${itemsInline(p.rem,p.sec)}</dd>${lh}</dl>
- ${p.labh?`<div class="chart">${spark(p.labh,300,60)}<div class="cap">القوى البشرية يوميًا من ${dm(DATA.days[0])} إلى ${dm(DATA.days[DATA.days.length-1])}</div></div>`:((p.lab&&p.lab!=='-'?`<dl><dt>العمالة</dt><dd>${esc(a(p.lab))}</dd><dt>الأعمال الجارية</dt><dd class="ilw">${itemsInline(p.day)}</dd></dl>`:'')+lhChart(p.lh,300,60)+'<div class="hint">المشروع ليس ضمن الـ٢٣ المتأخرة'+(p.src?' – البيانات من '+p.src:'')+'.</div>')}`+subHTML(p)}
+ ${p.labh?`<div class="chart">${spark(p.labh,300,60)}<div class="cap">القوى البشرية يوميًا من ${dm(DATA.days[0])} إلى ${dm(DATA.days[DATA.days.length-1])}</div></div>`:((p.lab&&p.lab!=='-'?`<dl><dt>العمالة</dt><dd>${esc(a(p.lab))}</dd><dt>الأعمال الجارية</dt><dd class="ilw">${itemsInline(p.day)}</dd></dl>`:'')+lhChart(p.lh,300,60)+'<div class="hint">المشروع ليس ضمن الـ٢٢ المتأخرة'+(p.src?' – البيانات من '+p.src:'')+'.</div>')}`+subHTML(p)}
 function subHTML(p){if(!p.sub)return'';return p.sub.map(s=>`<div class="chart" style="margin-top:10px"><h3 style="margin:0 0 6px">${esc(s.name)} – ${esc(s.co)}</h3><dl><dt>نسبة التنفيذ</dt><dd><b>${pct(s.x)}</b></dd><dt>العمالة</dt><dd>${esc(a(s.lab||'—'))}</dd><dt>الأعمال الجارية</dt><dd class="ilw">${itemsInline(s.day)}</dd><dt>المتبقي</dt><dd class="ilw">${itemsInline(s.rem,'محطات المياه')}</dd></dl>${lhChart(s.lh,300,50,'عمالة '+esc(s.name)+' يوميًا')}<div class="hint">جزء من مشروع ${esc(p.p)} – لا يُحتسب مشروعًا مستقلًا.</div></div>`).join('')}
 function groupHTML(n){const items=n.items.slice().sort(byDate);const c=group(items,p=>p.c);
  return `<h2>${esc(n.label)}</h2><div class="chips">${['فرشوط','أبوتشت','قوص'].filter(x=>c.has(x)).map(x=>`<button class="chip cf" data-cf="${x}">${x} ${a(c.get(x).length)}</button>`).join('')}<button class="chip cf all on" data-cf=""><b>${a(items.length)} مشروعًا</b></button></div>
